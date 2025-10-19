@@ -1,0 +1,63 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Upload Invoice</title>
+  <style>
+    :root { color-scheme: light; }
+    body{font-family:system-ui,Arial,sans-serif;margin:0;padding:24px;background:#f9fafb;color:#111}
+
+    .container{max-width:1100px;margin:0 auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px 0}
+    .brand{font-weight:700;font-size:18px}
+    .who{color:#555;margin-right:10px}
+    .logout-btn{
+      background:#fff;border:1px solid #ddd;border-radius:999px;
+      padding:8px 14px;cursor:pointer;font-weight:600;color:#111
+    }
+
+    .card{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:24px;max-width:860px;margin:0 auto}
+    h1{margin-top:0}
+    label{display:block;margin:12px 0 6px}
+    select,input[type=file]{padding:10px;border-radius:10px;border:1px solid #ddd;width:100%;background:#fff;color:#111}
+    button{background:black;color:#fff;border:none;border-radius:999px;padding:12px 18px;margin-top:16px;cursor:pointer}
+    .hint{color:#444;font-size:.92rem;line-height:1.4;background:#f1f5f9;border-radius:12px;padding:10px;margin-top:8px}
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Top bar with logout -->
+  <div class="topbar">
+    <div class="brand">Invoice Extraction</div>
+    <div>
+      <span class="who" th:text="'Signed in as ' + ${#authentication?.name}">Signed in as user</span>
+      <form th:action="@{/logout}" method="post" style="display:inline">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <button class="logout-btn" type="submit">Logout</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1>Upload Invoice</h1>
+    <form action="/extract" method="post" enctype="multipart/form-data">
+      <!-- 🔐 CSRF -->
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+      <label>Document type</label>
+      <select name="doctype">
+        <option>Invoice</option>
+      </select>
+
+      <label>Upload document (PDF, Image, DOCX)</label>
+      <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.bmp,.tif,.tiff,.docx" required>
+
+      <div class="hint">
+        Scanned PDFs will be OCR'd. Non-English values will be translated to English.
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
